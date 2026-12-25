@@ -8,17 +8,11 @@
 
   var root = document.documentElement;
 
-  /* ---------- Colour theme ---------- */
-  function readStored() {
-    try { return localStorage.getItem('kb-theme'); } catch (e) { return null; }
-  }
+  /* ---------- Colour theme ----------
+     The initial value is set by the inline script in <head> so there is no flash. */
   function store(value) {
     try { localStorage.setItem('kb-theme', value); } catch (e) { /* private mode */ }
   }
-
-  var stored = readStored();
-  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
 
   var themeToggle = document.getElementById('themeToggle');
   if (themeToggle) {
@@ -122,6 +116,16 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     revealables.forEach(function (el) { io.observe(el); });
+
+    /* Safety net: nothing stays invisible once the page has finished loading. */
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        revealables.forEach(function (el) {
+          var box = el.getBoundingClientRect();
+          if (box.top < window.innerHeight && box.bottom > 0) el.classList.add('is-in');
+        });
+      }, 400);
+    });
   }
 
   /* ---------- Footer year ---------- */

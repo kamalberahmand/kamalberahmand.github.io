@@ -18,6 +18,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+  /* Set the theme and the js flag before first paint, to avoid a flash. */
+  (function () {
+    var r = document.documentElement;
+    r.className += ' js';
+    var t = null;
+    try { t = localStorage.getItem('kb-theme'); } catch (e) {}
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    r.setAttribute('data-theme', t);
+  })();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,7 +90,7 @@
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-grid">
-      <div class="hero-side reveal">
+      <div class="hero-side">
         <div class="portrait">
           <img src="assets/profile.jpg" alt="Portrait of Dr Kamal Berahmand" width="640" height="640" fetchpriority="high">
         </div>
@@ -108,7 +119,7 @@
         </ul>
       </div>
 
-      <div class="hero-main reveal">
+      <div class="hero-main">
         <p class="eyebrow">RMIT University · Melbourne, Australia</p>
         <h1>Kamal Berahmand</h1>
         <p class="role">Research Fellow (Level B) &amp; Machine Learning Lead</p>
@@ -141,7 +152,7 @@
     </div>
 
     <div class="wrap">
-      <ul class="metrics reveal">
+      <ul class="metrics">
         <li><strong>47</strong><span>h-index</span></li>
         <li><strong>6,400+</strong><span>Citations</span></li>
         <li><strong>8.79</strong><span>FWCI (Scopus)</span></li>
