@@ -440,11 +440,20 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   body { font-size: 16px; }
   .wrap { width: calc(100% - 2rem); }
   .metrics { grid-template-columns: repeat(2, 1fr); }
-  .hero-side { grid-template-columns: 1fr; }
-  .portrait { max-width: 190px; }
+
+  /* Name and title first, links last — the photo alone should not fill the
+     opening screen. display:contents lifts the portrait and the link list into
+     the hero grid so they can be ordered independently. */
+  .hero-grid { gap: 1.15rem; }
+  .hero-side { display: contents; }
+  .portrait { order: 1; max-width: 136px; border-radius: 14px; }
+  .hero-main { order: 2; }
+  .links { order: 3; margin: 0; grid-template-columns: repeat(2, 1fr); gap: .1rem .6rem; }
+
   .news li { grid-template-columns: 1fr; gap: .18rem; }
   .project, .pub, .card { padding-inline: 1.1rem; }
-  .brand-text { display: none; }
+  .brand-text { font-size: .95rem; }
+  .hero h1 { font-size: 2.15rem; }
 }
 
 @media print {
