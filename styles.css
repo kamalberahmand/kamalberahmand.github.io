@@ -384,7 +384,9 @@ html[data-theme="dark"] .chip-new { color: #62d39b; }
 
 /* ---------------- Footer ---------------- */
 .footer { border-top: 1px solid var(--line); padding: 1.9rem 0; background: var(--bg-alt); }
-.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; }
+/* padding-right keeps the last line clear of the floating back-to-top button */
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; padding-right: 3rem; }
+@media (max-width: 640px) { .footer-inner { padding-right: 0; } }
 .footer p { margin: 0; font-size: .85rem; color: var(--ink-faint); }
 
 /* ---------------- Back to top ---------------- */
