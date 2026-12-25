@@ -105,27 +105,43 @@
   var revealables = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!('IntersectionObserver' in window) || reduceMotion) {
+  if (reduceMotion) {
     revealables.forEach(function (el) { el.classList.add('is-in'); });
   } else {
-    var io = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        obs.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-    revealables.forEach(function (el) { io.observe(el); });
+    /* A position check rather than an IntersectionObserver: anything at or above the
+       fold is revealed, so a fast scroll or a jump straight to #projects can never
+       leave a section stuck invisible. */
+    var pending = revealables.slice();
+    var queued = false;
 
-    /* Safety net: nothing stays invisible once the page has finished loading. */
-    window.addEventListener('load', function () {
-      setTimeout(function () {
-        revealables.forEach(function (el) {
-          var box = el.getBoundingClientRect();
-          if (box.top < window.innerHeight && box.bottom > 0) el.classList.add('is-in');
-        });
-      }, 400);
-    });
+    function sweep() {
+      queued = false;
+      var limit = window.innerHeight * 0.94;
+      var remaining = [];
+      for (var i = 0; i < pending.length; i++) {
+        if (pending[i].getBoundingClientRect().top < limit) {
+          pending[i].classList.add('is-in');
+        } else {
+          remaining.push(pending[i]);
+        }
+      }
+      pending = remaining;
+      if (!pending.length) {
+        window.removeEventListener('scroll', request);
+        window.removeEventListener('resize', request);
+      }
+    }
+
+    function request() {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(sweep);
+    }
+
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    window.addEventListener('load', request);
+    sweep();
   }
 
   /* ---------- Footer year ---------- */
